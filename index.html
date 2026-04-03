@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Did It! - Graduation 2026</title>
+    <meta name="description" content="You're invited to celebrate my graduation! Join me for an unforgettable moment.">
+    <meta property="og:title" content="I Did It! - Graduation Celebration 2026">
+    <meta property="og:description" content="You're officially invited to my graduation ceremony. Let's celebrate together!">
+    <meta property="og:type" content="website">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- AOS - Animate On Scroll -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-cap">
+                <svg viewBox="0 0 100 100" class="cap-svg">
+                    <rect x="20" y="40" width="60" height="8" rx="2" fill="currentColor"/>
+                    <polygon points="50,15 80,40 20,40" fill="currentColor"/>
+                    <line x1="50" y1="15" x2="75" y2="5" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="75" cy="5" r="4" fill="currentColor"/>
+                </svg>
+            </div>
+            <div class="loader-text">Preparing something special...</div>
+            <div class="loader-bar">
+                <div class="loader-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cursor Glow -->
+    <div id="cursor-glow" class="cursor-glow"></div>
+    <div id="cursor-trail" class="cursor-trail"></div>
+
+    <!-- Particles Canvas -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Music Control -->
+    <button id="music-toggle" class="music-toggle" aria-label="Toggle music">
+        <span class="music-icon-on">
+            <i data-lucide="volume-2"></i>
+        </span>
+        <span class="music-icon-off">
+            <i data-lucide="volume-x"></i>
+        </span>
+        <div class="music-visualizer">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo">AT</div>
+        <div class="nav-links">
+            <a href="#hero" class="nav-link active">Home</a>
+            <a href="#journey" class="nav-link">Journey</a>
+            <a href="#gallery" class="nav-link">Gallery</a>
+            <a href="#event" class="nav-link">Event</a>
+            <a href="#message" class="nav-link">Message</a>
+        </div>
+        <button class="nav-menu-btn" id="nav-menu-btn" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#hero" class="mobile-menu-link">Home</a>
+        <a href="#journey" class="mobile-menu-link">Journey</a>
+        <a href="#gallery" class="mobile-menu-link">Gallery</a>
+        <a href="#event" class="mobile-menu-link">Event</a>
+        <a href="#message" class="mobile-menu-link">Message</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge" data-aos="fade-down" data-aos-delay="200">
+                <span class="badge-dot"></span>
+                Class of 2026
+            </div>
+            <h1 class="hero-name" data-aos="fade-up" data-aos-delay="400">
+                <span class="hero-name-first">Anh</span>
+                <span class="hero-name-last">Thư</span>
+            </h1>
+            <div class="hero-typing-wrapper" data-aos="fade-up" data-aos-delay="600">
+                <span class="hero-typing" id="hero-typing"></span>
+                <span class="typing-cursor">|</span>
+            </div>
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="800">
+                Bachelor of Computer Science
+            </p>
+            <div class="hero-cta" data-aos="fade-up" data-aos-delay="1000">
+                <a href="#event" class="btn btn-primary">
+                    <span>You're Invited</span>
+                    <i data-lucide="arrow-down" class="btn-icon"></i>
+                </a>
+                <a href="#journey" class="btn btn-ghost">
+                    <span>My Journey</span>
+                </a>
+            </div>
+            <div class="hero-scroll-indicator" data-aos="fade-up" data-aos-delay="1200">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span>Scroll to explore</span>
+            </div>
+        </div>
+        <div class="hero-float-elements">
+            <div class="float-el float-el-1">🎓</div>
+            <div class="float-el float-el-2">✨</div>
+            <div class="float-el float-el-3">🎉</div>
+            <div class="float-el float-el-4">📚</div>
+            <div class="float-el float-el-5">💫</div>
+            <div class="float-el float-el-6">🌟</div>
+        </div>
+    </section>
+
+    <!-- Quote Divider -->
+    <section class="quote-section">
+        <div class="container">
+            <blockquote data-aos="fade-up">
+                <p>"The future belongs to those who believe in the beauty of their dreams."</p>
+                <cite>- Eleanor Roosevelt</cite>
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- Journey / Timeline Section -->
+    <section id="journey" class="journey-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">The Journey</span>
+                <h2 class="section-title">Four Years of<br><span class="gradient-text">Growth & Discovery</span></h2>
+                <p class="section-subtitle">Every step led me here. Every challenge made me stronger.</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-line">
+                    <div class="timeline-line-fill" id="timeline-fill"></div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-right" data-year="2022">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-inner"></div>
+                    </div>
+                    <div class="timeline-card glass-card">
+                        <span class="timeline-year">2022</span>
+                        <h3>The Beginning</h3>
+                        <p>Stepped onto campus for the first time, full of dreams and a little terrified. Everything was new, exciting, and overwhelming.</p>
+                        <div class="timeline-emoji">🌱</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-left" data-year="2023">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-inner"></div>
+                    </div>
+                    <div class="timeline-card glass-card">
+                        <span class="timeline-year">2023</span>
+                        <h3>Finding My Path</h3>
+                        <p>Late nights coding, early mornings studying. Found my passion, my people, and the strength I didn't know I had.</p>
+                        <div class="timeline-emoji">🔥</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-right" data-year="2024">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-inner"></div>
+                    </div>
+                    <div class="timeline-card glass-card">
+                        <span class="timeline-year">2024</span>
+                        <h3>Rising Up</h3>
+                        <p>Internships, projects, breakthroughs. Started turning dreams into real things. The hard work began to pay off.</p>
+                        <div class="timeline-emoji">🚀</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-aos="fade-left" data-year="2025">
+                    <div class="timeline-dot">
+                        <div class="timeline-dot-inner"></div>
+                    </div>
+                    <div class="timeline-card glass-card">
+                        <span class="timeline-year">2025</span>
+                        <h3>The Final Chapter</h3>
+                        <p>Thesis submitted. Last exams conquered. Four years of memories, friendships, and growth. Time to celebrate!</p>
+                        <div class="timeline-emoji">🎓</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item timeline-item-final" data-aos="zoom-in" data-year="2026">
+                    <div class="timeline-dot timeline-dot-final">
+                        <div class="timeline-dot-inner"></div>
+                    </div>
+                    <div class="timeline-card glass-card glass-card-highlight">
+                        <span class="timeline-year">2026</span>
+                        <h3>Graduation Day!</h3>
+                        <p>This is it. The moment everything has been building toward. And I want YOU there to celebrate with me.</p>
+                        <div class="timeline-emoji">🎉</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Counter Section -->
+    <section class="counter-section">
+        <div class="container">
+            <div class="counters-grid">
+                <div class="counter-item glass-card" data-aos="zoom-in" data-aos-delay="0">
+                    <span class="counter-number" data-target="4">0</span>
+                    <span class="counter-label">Years</span>
+                </div>
+                <div class="counter-item glass-card" data-aos="zoom-in" data-aos-delay="100">
+                    <span class="counter-number" data-target="48">0</span>
+                    <span class="counter-label">Courses</span>
+                </div>
+                <div class="counter-item glass-card" data-aos="zoom-in" data-aos-delay="200">
+                    <span class="counter-number" data-target="1000" data-suffix="+">0</span>
+                    <span class="counter-label">Cups of Coffee</span>
+                </div>
+                <div class="counter-item glass-card" data-aos="zoom-in" data-aos-delay="300">
+                    <span class="counter-number" data-target="1">0</span>
+                    <span class="counter-label">Dream Achieved</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Memories</span>
+                <h2 class="section-title">Moments That<br><span class="gradient-text">Defined The Journey</span></h2>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item gallery-item-tall" data-aos="fade-up" data-aos-delay="0">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <div class="gallery-placeholder">
+                            <i data-lucide="image" style="width:48px;height:48px;opacity:0.5"></i>
+                            <span>First Day</span>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">First day on campus</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <div class="gallery-placeholder">
+                            <i data-lucide="image" style="width:48px;height:48px;opacity:0.5"></i>
+                            <span>Study Sessions</span>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">Late night study sessions</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                        <div class="gallery-placeholder">
+                            <i data-lucide="image" style="width:48px;height:48px;opacity:0.5"></i>
+                            <span>Friends</span>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">Friends who became family</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item gallery-item-wide" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                        <div class="gallery-placeholder">
+                            <i data-lucide="image" style="width:48px;height:48px;opacity:0.5"></i>
+                            <span>Hackathon Win</span>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">Winning the hackathon</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item gallery-item-tall" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                        <div class="gallery-placeholder">
+                            <i data-lucide="image" style="width:48px;height:48px;opacity:0.5"></i>
+                            <span>Graduation</span>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">The big day is here</span>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-aos="fade-up" data-aos-delay="0">
+                    <div class="gallery-img" style="background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);">
+                        <div class="gallery-placeholder">
+                            <i data-lucide="image" style="width:48px;height:48px;opacity:0.5"></i>
+                            <span>Campus Life</span>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <span class="gallery-caption">Campus life vibes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Section -->
+    <section id="event" class="event-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Save The Date</span>
+                <h2 class="section-title">You're Officially<br><span class="gradient-text">Invited!</span></h2>
+            </div>
+
+            <!-- Countdown -->
+            <div class="countdown" data-aos="fade-up" data-aos-delay="200">
+                <div class="countdown-item glass-card">
+                    <span class="countdown-number" id="countdown-days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item glass-card">
+                    <span class="countdown-number" id="countdown-hours">00</span>
+                    <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item glass-card">
+                    <span class="countdown-number" id="countdown-minutes">00</span>
+                    <span class="countdown-label">Minutes</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-item glass-card">
+                    <span class="countdown-number" id="countdown-seconds">00</span>
+                    <span class="countdown-label">Seconds</span>
+                </div>
+            </div>
+
+            <div class="event-cards">
+                <div class="event-card glass-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="event-card-icon">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <h3>Date</h3>
+                    <p class="event-card-value">June 15, 2026</p>
+                    <p class="event-card-sub">Sunday</p>
+                </div>
+
+                <div class="event-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="event-card-icon">
+                        <i data-lucide="clock"></i>
+                    </div>
+                    <h3>Time</h3>
+                    <p class="event-card-value">10:00 AM</p>
+                    <p class="event-card-sub">Doors open at 9:30 AM</p>
+                </div>
+
+                <div class="event-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="event-card-icon">
+                        <i data-lucide="map-pin"></i>
+                    </div>
+                    <h3>Venue</h3>
+                    <p class="event-card-value">Grand Auditorium</p>
+                    <p class="event-card-sub">University Main Campus</p>
+                </div>
+
+                <div class="event-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="event-card-icon">
+                        <i data-lucide="shirt"></i>
+                    </div>
+                    <h3>Dress Code</h3>
+                    <p class="event-card-value">Semi-Formal</p>
+                    <p class="event-card-sub">Look your best!</p>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="event-map glass-card" data-aos="fade-up">
+                <div class="map-placeholder">
+                    <i data-lucide="map" style="width:64px;height:64px;opacity:0.3"></i>
+                    <p>Interactive Map</p>
+                    <span>Replace with your Google Maps embed</span>
+                    <!-- To add a real map, replace this div's content with:
+                    <iframe src="https://www.google.com/maps/embed?pb=YOUR_EMBED_CODE"
+                            width="100%" height="100%" style="border:0;"
+                            allowfullscreen="" loading="lazy"></iframe>
+                    -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Invitation Message Section -->
+    <section id="message" class="message-section">
+        <div class="container">
+            <div class="message-card" data-aos="fade-up">
+                <div class="message-decoration">
+                    <div class="msg-deco-line msg-deco-line-1"></div>
+                    <div class="msg-deco-line msg-deco-line-2"></div>
+                </div>
+                <div class="message-content">
+                    <span class="message-tag" data-aos="fade-down" data-aos-delay="200">A Personal Note</span>
+                    <h2 data-aos="fade-up" data-aos-delay="300">Dear Friend,</h2>
+                    <p data-aos="fade-up" data-aos-delay="400">
+                        Four years ago, I started a journey that changed everything.
+                        There were moments of doubt, nights that felt endless, and challenges
+                        that seemed impossible. But through it all, the people around me
+                        — people like <strong>you</strong> — made every moment worth it.
+                    </p>
+                    <p data-aos="fade-up" data-aos-delay="500">
+                        This graduation isn't just my achievement. It belongs to everyone who
+                        believed in me, supported me, and pushed me forward. You are part of
+                        this story, and I can't imagine celebrating without you.
+                    </p>
+                    <p data-aos="fade-up" data-aos-delay="600">
+                        So please, come celebrate with me. Let's mark this moment together
+                        — the end of one chapter and the beginning of something incredible.
+                    </p>
+                    <div class="message-signature" data-aos="fade-up" data-aos-delay="700">
+                        <span>With love & gratitude,</span>
+                        <span class="signature-name">Anh Thư</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP Section -->
+    <section class="rsvp-section">
+        <div class="container">
+            <div class="rsvp-card glass-card" data-aos="zoom-in">
+                <h2>Will You Be There?</h2>
+                <p>Let me know you're coming!</p>
+                <div class="rsvp-buttons">
+                    <button class="btn btn-primary btn-rsvp" id="rsvp-yes" onclick="handleRSVP('yes')">
+                        <span>I'll Be There! 🎉</span>
+                    </button>
+                    <button class="btn btn-ghost btn-rsvp" onclick="handleRSVP('maybe')">
+                        <span>Maybe 🤔</span>
+                    </button>
+                </div>
+                <div class="rsvp-response" id="rsvp-response"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-share" data-aos="fade-up">
+                    <h3>Share This Invitation</h3>
+                    <div class="share-buttons">
+                        <button class="share-btn" onclick="shareOn('twitter')" aria-label="Share on Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        </button>
+                        <button class="share-btn" onclick="shareOn('facebook')" aria-label="Share on Facebook">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                        </button>
+                        <button class="share-btn" onclick="shareOn('whatsapp')" aria-label="Share on WhatsApp">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                        </button>
+                        <button class="share-btn" onclick="copyLink()" aria-label="Copy link">
+                            <i data-lucide="link"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>Made with <span class="heart-beat">&#10084;</span> for a special day</p>
+                    <p class="footer-year">Graduation 2026</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" aria-label="Close">&times;</button>
+        <div class="lightbox-content">
+            <div class="lightbox-img" id="lightbox-img"></div>
+        </div>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
